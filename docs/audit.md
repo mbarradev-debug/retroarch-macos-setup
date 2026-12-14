@@ -87,6 +87,8 @@ Conclusion: 16 of 17 sets are a non-merged **0.139** romset, consistent with 0.1
 - `sfiiin` and `sfiii3n` contain exactly those files.
 - `sfiii2n` uses the later naming (`sfiii2-simm1.0` … `sfiii2-simm5.7`, 34 files) from a newer MAME version. MAME 2010 looks for `10`, `20`, `30`, `31`, `40`, `41`, `50`, `51` and will not find them. Only the BIOS file `sfiii2_asia_nocd.29f400.u2` matches. This set needs a 0.139-format replacement.
 
+> **Pending:** the owner will provide a 0.139-format `sfiii2n`. Until then this game is expected to fail; all other arcade games go ahead. Tracked in #7.
+
 ## 7. Recommended core
 
 **MAME 2010 (`mame2010_libretro`)**, MAME 0.139.
