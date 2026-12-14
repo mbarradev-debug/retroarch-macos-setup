@@ -43,7 +43,15 @@ This rule applies to arcade only: each console keeps its own core.
 
 ## Usage
 
-The install script is not ready yet ([#4](https://github.com/mbarradev-debug/retroarch-macos-setup/issues/4)). Until then, only these are available:
+The setup is not complete yet; these scripts are available now.
+
+Install RetroArch (official libretro build, pinned version and SHA-256, signature and notarization checked; does nothing if already installed):
+
+```sh
+scripts/install-retroarch.sh
+```
+
+Remove a previous setup:
 
 ```sh
 scripts/uninstall-previous.sh backup   # copy saves, BIOS and configs to ~/RetroArch-Backup-<date>
