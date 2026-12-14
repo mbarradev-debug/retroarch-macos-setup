@@ -1,0 +1,60 @@
+# retroarch-macos-setup
+
+Idempotent RetroArch setup for macOS on Apple Silicon, aimed at a picture and feel close to the original hardware: MAME-only arcade, flat CRT shaders, original aspect ratios, low latency and controller-only navigation.
+
+> **Status: work in progress.** The setup is built one issue at a time. See the [v1.0 milestone](https://github.com/mbarradev-debug/retroarch-macos-setup/milestone/1) for what is done and what is next.
+
+## Target setup
+
+| | |
+|---|---|
+| Machine | MacBook Air M4 13" (Apple Silicon), macOS Tahoe |
+| Controllers | 8BitDo SN30 Pro, 8BitDo M30 (6-button) |
+| Video driver | Vulkan (MoltenVK) |
+| Systems | ARCADE (MAME), SNES, GBA, GENESIS, SATURN, PSX, NES, MASTERSYSTEM, ATARI2600 |
+
+## Fixed paths
+
+| Path | Content |
+|---|---|
+| `~/ROMs/<SYSTEM>` | Game files, one uppercase folder per system. Read-only for the scripts, except creating missing system folders. |
+| `~/RetroArch-Library` | BIOS, saves, states, configs, playlists, thumbnails |
+| `/Applications/RetroArch.app` | Official RetroArch build |
+
+Nothing depends on external disks or iCloud.
+
+## Arcade rule
+
+Every game in `~/ROMs/ARCADE`, including CPS1, CPS2 and CPS3, runs **only** with the MAME 2010 core (MAME 0.139), chosen in [#1](https://github.com/mbarradev-debug/retroarch-macos-setup/issues/1) to match the romset.
+
+FinalBurn Neo, FB Alpha, MAME 2003, MAME 2003-Plus and any other arcade core are not used, even if a game runs better or does not boot with MAME. A game that fails is fixed inside MAME (ROM, CHD or setting), never by switching cores.
+
+This rule applies to arcade only: each console keeps its own core.
+
+## Repository layout
+
+| Folder | Content |
+|---|---|
+| `scripts/` | Install, configure and maintenance scripts |
+| `config/` | RetroArch base config and per-core overrides |
+| `shaders/` | Shader presets per system |
+| `remaps/` | Controller remaps per core |
+| `docs/` | Audit and design notes |
+
+## Usage
+
+The install script is not ready yet ([#4](https://github.com/mbarradev-debug/retroarch-macos-setup/issues/4)). Until then, only these are available:
+
+```sh
+scripts/uninstall-previous.sh backup   # copy saves, BIOS and configs to ~/RetroArch-Backup-<date>
+scripts/uninstall-previous.sh list     # show what would be removed
+scripts/uninstall-previous.sh remove   # remove the previous setup (needs a verified backup)
+```
+
+## What this repository never contains
+
+ROMs, BIOS files, CHDs, disc images, saves, save states or screenshots. Bring your own legally obtained files. The `.gitignore` blocks the usual extensions as a safety net.
+
+## License
+
+[MIT](LICENSE)

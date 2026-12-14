@@ -1,0 +1,33 @@
+name: Game problem
+description: A game does not boot, looks wrong or has input or latency issues.
+labels: ["type: bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Arcade games run **only** with the MAME 2010 core. A failing arcade game is fixed inside MAME (ROM, CHD or setting), never by switching to another core.
+  - type: dropdown
+    id: system
+    attributes:
+      label: System
+      options: [ARCADE, SNES, GBA, GENESIS, SATURN, PSX, NES, MASTERSYSTEM, ATARI2600]
+    validations:
+      required: true
+  - type: input
+    id: game
+    attributes:
+      label: Game (file name)
+      placeholder: sfiii2n.zip
+    validations:
+      required: true
+  - type: input
+    id: core
+    attributes:
+      label: Core and version
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens
+      description: Steps, what you expected and what you saw. Attach the RetroArch log if there is one.
+    validations:
+      required: true

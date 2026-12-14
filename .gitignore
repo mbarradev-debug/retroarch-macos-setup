@@ -1,0 +1,63 @@
+# Personal game data never goes into this repository:
+# ROMs, BIOS, disc images, saves, save states and screenshots.
+
+# Folders
+roms/
+ROMs/
+bios/
+system/
+saves/
+states/
+screenshots/
+thumbnails/
+downloads/
+
+# Arcade ROMs, archives and disc images
+*.zip
+*.7z
+*.rar
+*.chd
+*.iso
+*.bin
+*.cue
+*.img
+*.ccd
+*.sub
+*.mds
+*.mdf
+*.pbp
+*.ecm
+*.m3u
+
+# Cartridge ROMs
+# Genesis ".md" ROMs are not listed: the extension clashes with Markdown docs.
+*.sfc
+*.smc
+*.gba
+*.gen
+*.smd
+*.nes
+*.sms
+*.a26
+*.rom
+
+# BIOS dumps
+*.bios
+
+# Saves, save states and MAME runtime data
+*.srm
+*.sav
+*.state
+*.state[0-9]*
+*.state.auto
+*.nv
+*.hi
+nvram/
+hi/
+
+# Downloaded cores and build output
+*.dylib
+build/
+
+# macOS
+.DS_Store
