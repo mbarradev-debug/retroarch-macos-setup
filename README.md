@@ -21,7 +21,7 @@ Idempotent RetroArch setup for macOS on Apple Silicon, aimed at a picture and fe
 | `~/RetroArch-Library` | BIOS, saves, states, configs, playlists, thumbnails |
 | `/Applications/RetroArch.app` | Official RetroArch build |
 
-Nothing depends on external disks or iCloud.
+Nothing depends on external disks or iCloud. RetroArch for macOS defaults to `~/Documents/RetroArch`, which iCloud syncs; `scripts/configure.sh` writes `portable.txt` and every path before RetroArch's first launch, so that folder is never created.
 
 ## Arcade rule
 
@@ -49,6 +49,21 @@ Install RetroArch (official libretro build, pinned version and SHA-256, signatur
 
 ```sh
 scripts/install-retroarch.sh
+```
+
+Apply the base configuration (library and ROM folders, paths, Vulkan, controller menu, Start + Select opens the menu in game):
+
+```sh
+scripts/configure.sh                            # safe to run again
+scripts/configure.sh --prune-empty-rom-folders  # also remove empty folders in ~/ROMs that are not systems
+```
+
+The systems are listed in `config/systems.conf`, one per line; add a line and run `configure.sh` again to add a system. RetroArch settings come from `config/retroarch.base.cfg`; only those keys are changed.
+
+Check the installed setup (read-only):
+
+```sh
+scripts/check.sh
 ```
 
 Remove a previous setup:
