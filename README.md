@@ -66,7 +66,7 @@ Install the cores (one per system, column 2 of `config/systems.conf`, from the l
 scripts/install-cores.sh
 ```
 
-Build the ARCADE core. The buildbot's MAME 2010 crashes in every CPS1/CPS2 game, so it is built from upstream commit `5e05495` with `patches/mame2010/0002-cps-tilemap-null-destination.patch` (needs the Xcode Command Line Tools; `install-cores.sh` never replaces it):
+Build the ARCADE core. The buildbot's MAME 2010 crashes in CPS1/CPS2 games and when RetroArch quits with a game loaded, so it is built from upstream commit `5e05495` with `patches/mame2010/0001-never-destroy-global-resource-pool.patch` and `0002-cps-tilemap-null-destination.patch` (needs the Xcode Command Line Tools; `install-cores.sh` never replaces it):
 
 ```sh
 scripts/build-mame2010.sh

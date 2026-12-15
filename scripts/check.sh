@@ -47,8 +47,9 @@ while read -r system core; do
   if [[ -f "$f" && "$(lipo -archs "$f" 2>/dev/null)" == *arm64* ]]; then ok "$system: $core (arm64)"; else bad "$system: $core missing or not arm64"; fi
 done < <(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/systems.conf" | tr -d '\r' | awk 'NF { print $1, $2 }')
 mame_rec="$(awk -F'\t' '$1 == "mame2010"' "$RECORD" 2>/dev/null)"
-if [[ "$(cut -f5 <<< "$mame_rec")" == "local" && "$(cut -f6 <<< "$mame_rec")" == *0002-cps-tilemap-null-destination.patch* ]]; then
-  ok "mame2010 is the local build with the CPS fix"
+if [[ "$(cut -f5 <<< "$mame_rec")" == "local" && "$(cut -f6 <<< "$mame_rec")" == *0001-never-destroy-global-resource-pool.patch* \
+   && "$(cut -f6 <<< "$mame_rec")" == *0002-cps-tilemap-null-destination.patch* ]]; then
+  ok "mame2010 is the local build with the quit and CPS fixes"
 else
   bad "mame2010 is not the patched local build (run scripts/build-mame2010.sh)"
 fi

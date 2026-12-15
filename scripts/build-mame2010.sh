@@ -2,8 +2,9 @@
 # Build MAME 2010 (MAME 0.139) for Apple Silicon from a pinned upstream commit plus local patches,
 # and install it as the ARCADE core.
 #
-# Why: the buildbot's mame2010 crashes in every CPS1/CPS2 game (EXC_BAD_ACCESS at 0x20 in
-# cps_tm_draw_instance, introduced upstream in bf31735). patches/mame2010/0002 fixes it.
+# Why: the buildbot's mame2010 crashes in CPS1/CPS2 games (EXC_BAD_ACCESS at 0x20 in
+# cps_tm_draw_instance, introduced upstream in bf31735) and when RetroArch quits with a game
+# loaded. patches/mame2010/0002 and 0001 fix them.
 #
 # Build flags follow libretro's CI template for macOS arm64 (ci-templates/osx-arm64.yml) and the
 # mame2010 job in the core's .gitlab-ci.yml. The source and objects live in build/ (git-ignored).
@@ -18,7 +19,11 @@ REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 # libretro-common's; CPS1/CPS2 and the NO CD CPS3 sets use neither CHDs nor new hashing.
 COMMIT="5e054957d18c0606b98002c5599dcbd00e1b14e5"
 UPSTREAM="https://github.com/libretro/mame2010-libretro.git"
-PATCHES=("$REPO/patches/mame2010/0002-cps-tilemap-null-destination.patch")
+# 0001: RetroArch crashed when quit (Cmd+Q) with a game loaded: the global resource pool's
+#       destructor ran in exit() and freed machine_config objects that were no longer valid.
+# 0002: CPS1/CPS2 crash in cps_tm_draw_instance (NULL dest), libretro/mame2010-libretro#177.
+PATCHES=("$REPO/patches/mame2010/0001-never-destroy-global-resource-pool.patch"
+         "$REPO/patches/mame2010/0002-cps-tilemap-null-destination.patch")
 SRC="$REPO/build/mame2010-libretro"
 CORES_DIR="$HOME/Library/Application Support/RetroArch/cores"
 DEST="$CORES_DIR/mame2010_libretro.dylib"
@@ -92,4 +97,4 @@ tmp="$(mktemp)"
 { printf '%s\n' "$HEADER"; [[ -f "$RECORD" ]] && awk -F'\t' 'NR > 1 && $1 != "mame2010"' "$RECORD"
   printf 'mame2010\t%s\t%s\t%s\tlocal\t%s\n' "$(date +%Y-%m-%d)" "${COMMIT:0:7}" "$sha" "$PATCH_IDS"; } > "$tmp"
 mv "$tmp" "$RECORD"
-say "Installed mame2010 (${COMMIT:0:7} + $(basename "${PATCHES[0]}")) to $DEST"
+say "Installed mame2010 (${COMMIT:0:7} + ${#PATCHES[@]} patches) to $DEST"
