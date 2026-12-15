@@ -97,6 +97,14 @@ The presets in `shaders/` only reference RetroArch's own slang shaders and set p
 
 TV consoles (#16) and GBA (#15) are still to be chosen; their candidates are in `shaders/candidates/`.
 
+Compare shader options on one game (exact-frame GPU screenshots and a local HTML page), with the display in its 1:1 mode only while it runs:
+
+```sh
+scripts/with-1to1-display.sh scripts/shader-compare.sh tools/shader-compare/arcade-8.tsv ~/RetroArch-Library/shader-compare
+```
+
+`with-1to1-display.sh` switches the built-in display to 1280 × 832 (2560 × 1664 pixels, one rendered pixel per panel pixel) through `tools/display-mode`, a small Swift tool built with the Command Line Tools. The mode is held with `kCGConfigureForAppOnly`, so macOS restores the previous mode when the tool exits for any reason, and the script checks and restores it again on exit. `capture-frame.sh` takes one screenshot at an exact emulated frame with a temporary config that is never saved.
+
 Check BIOS files and arcade sets (read-only):
 
 ```sh

@@ -1,0 +1,19 @@
+# Options compared in #8 (ARCADE shader). Run: scripts/with-1to1-display.sh scripts/shader-compare.sh tools/shader-compare/arcade-8.tsv <out dir>
+game	ARCADE	sf2ce.zip	mame2010
+frames	3600	2700
+crop	0.028	0.601	0.298
+option	none	Sin shader (referencia)
+option	candidates/arcade/1-guest-advanced.slangp	Arcade · Guest Advanced (valores por defecto)
+option	candidates/arcade/2-lottes-flat.slangp	Arcade · CRT-Lottes plano
+option	candidates/arcade/3-geom-flat.slangp	Arcade · CRT-Geom plano
+option	candidates/tv/1-guest-advanced-ntsc.slangp	TV · Guest Advanced NTSC (compuesto)
+option	candidates/tv/2-royale.slangp	CRT-Royale (máscara de ranuras, por defecto) · elegida para ARCADE
+option	candidates/tv/3-easymode.slangp	TV · CRT-Easymode
+option	candidates/guest-variants/mask-1-aperture-grille.slangp	Guest Advanced · rejilla de apertura
+option	candidates/guest-variants/mask-2-slot-mask.slangp	Guest Advanced · máscara de ranuras
+option	candidates/guest-variants/mask-3-shadow-mask.slangp	Guest Advanced · máscara de sombra
+option	candidates/guest-variants/scan-1-soft.slangp	Guest Advanced · scanlines suaves
+option	candidates/guest-variants/scan-2-medium.slangp	Guest Advanced · scanlines medias (= por defecto)
+option	candidates/guest-variants/scan-3-strong.slangp	Guest Advanced · scanlines fuertes
+option	candidates/royale-variants/mask-0-aperture-grille.slangp	CRT-Royale · rejilla de apertura
+option	candidates/royale-variants/mask-2-shadow-mask.slangp	CRT-Royale · máscara de sombra
