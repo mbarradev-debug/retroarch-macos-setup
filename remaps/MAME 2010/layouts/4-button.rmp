@@ -1,0 +1,9 @@
+# Layout for arcade games with 4 buttons or fewer (#11): buttons 1-4 on Y (left), B (bottom),
+# A (right), X (top) of the 8BitDo SN30 Pro in Switch mode. Applied per game by
+# scripts/install-remaps.sh to the games listed in config/arcade-4button.txt.
+# Values are RetroPad ids: B=0 Y=1 A=8 X=9 L=10 R=11.
+input_player1_btn_x = "8"
+input_player1_btn_a = "0"
+input_player1_btn_b = "9"
+input_player1_btn_y = "1"
+input_player1_analog_dpad_mode = "1"

@@ -109,6 +109,29 @@ The launcher switches the built-in display to its 1:1 mode (1280 × 832, 2560 ×
 
 ARCADE games use integer scaling on the vertical axis only (`config/overrides/MAME 2010/ARCADE.cfg`, installed by `configure.sh`): in the 1:1 mode CPS1/2/3 games (224 lines) are shown at 7× = 1568 lines, 2093 px wide (core 4:3 aspect). The same file sets the arcade latency settings measured in #10: frame delay 8 ms and a 48 ms audio buffer. `scripts/measure-frames.sh` measures frame pacing through the launcher.
 
+Install the controller remaps:
+
+```sh
+scripts/install-remaps.sh
+```
+
+ARCADE uses the Street Fighter II (Super Nintendo) layout on the 8BitDo SN30 Pro in Switch mode, by physical position (`remaps/MAME 2010/ARCADE.rmp`, a content-directory remap). macOS reads this pad by label, so the remap accounts for that.
+
+| SN30 Pro | 6-button games (Street Fighter) | 4-button games |
+|---|---|---|
+| Y (left) | Light punch (button 1) | Button 1 |
+| X (top) | Medium punch (button 2) | Button 4 |
+| R | Heavy punch (button 3) | |
+| B (bottom) | Light kick (button 4) | Button 2 |
+| A (right) | Medium kick (button 5) | Button 3 |
+| L | Heavy kick (button 6) | |
+| D-pad, left stick | Move | Move |
+| Select / Start | Coin / Start | Coin / Start |
+| Start + Select | RetroArch menu | RetroArch menu |
+| Home, twice | Quit RetroArch (saves nvram and high scores; Cmd+Q does not) | Same |
+
+Games with 4 buttons or fewer get their own layout: list them in `config/arcade-4button.txt` and run `scripts/install-remaps.sh`. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
+
 Compare shader options on one game (exact-frame GPU screenshots and a local HTML page), with the display in its 1:1 mode only while it runs:
 
 ```sh

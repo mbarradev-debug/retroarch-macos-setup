@@ -79,6 +79,16 @@ while IFS= read -r -d '' src; do
   if cmp -s "$src" "$HOME/RetroArch-Library/config/$rel"; then ok "override $rel"; else bad "override $rel missing or outdated (run scripts/configure.sh)"; fi
 done < <(find "$REPO/config/overrides" -name '*.cfg' -print0 2>/dev/null)
 
+# Controller remaps (scripts/install-remaps.sh)
+while IFS= read -r -d '' src; do
+  rel="${src#"$REPO/remaps/"}"
+  if [[ -f "$HOME/RetroArch-Library/config/remaps/$rel" ]] && diff -q <(tail -n +2 "$HOME/RetroArch-Library/config/remaps/$rel") "$src" >/dev/null; then
+    ok "remap $rel"
+  else
+    bad "remap $rel missing or outdated (run scripts/install-remaps.sh)"
+  fi
+done < <(find "$REPO/remaps" -mindepth 2 -maxdepth 2 -name '*.rmp' -print0)
+
 # Arcade launcher (scripts/install-launcher.sh)
 LAUNCHER="/Applications/RetroArch Arcade.app"
 if [[ -x "$LAUNCHER/Contents/MacOS/RetroArch Arcade" ]] && codesign --verify "$LAUNCHER" 2>/dev/null; then

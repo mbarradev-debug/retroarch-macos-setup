@@ -1,0 +1,2 @@
+# Arcade games (zip name without .zip) that use the 4-button layout (remaps/MAME 2010/layouts/4-button.rmp)
+# instead of the 6-button ARCADE default. One per line. Applied by scripts/install-remaps.sh.
