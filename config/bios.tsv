@@ -1,0 +1,34 @@
+# BIOS and firmware checked by scripts/check-bios.py, in ~/RetroArch-Library/system.
+# Sources: core info files (libretro/libretro-core-info) and libretro docs (docs/library/*.md).
+# need: region = required for games of that region; optional = the core runs without it.
+# Only names and checksums live here: the files themselves never go into this repository.
+system	file	md5	need	description
+PSX	scph5500.bin	8dd7d5296a650fac7319bce665a6a53c	region	PS1 JP BIOS
+PSX	scph5501.bin	490f666e1afb15b7362b406ed1cea246	region	PS1 US BIOS
+PSX	scph5502.bin	32736f17079d0b2b7024407c39bd3050	region	PS1 EU BIOS
+SATURN	sega_101.bin	85ec9ca47d8f6807718151cbcca8b964	region	Saturn JP BIOS
+SATURN	mpr-17933.bin	3240872c70984b6cbfda1586cab68dbe	region	Saturn US/EU BIOS
+SATURN	mpr-18811-mx.ic1	255113ba943c92a54facd25a10fd780c	optional	The King of Fighters '95 ROM cartridge
+SATURN	mpr-19367-mx.ic1	1cd19988d1d72a3e7caa0b73234c96b4	optional	Ultraman: Hikari no Kyojin Densetsu ROM cartridge
+GBA	gba_bios.bin	a860e8c0b6d573d191e4ec7db1b1e4f6	optional	Game Boy Advance BIOS (boot logo; mGBA has a built-in replacement)
+GENESIS	bios_MD.bin	45e298905a08f9cfb38fd504cd6dbc84	optional	Mega Drive startup ROM
+MASTERSYSTEM	bios_E.sms	840481177270d5642a14ca71ee72844c	optional	Master System EU BIOS
+MASTERSYSTEM	bios_U.sms	840481177270d5642a14ca71ee72844c	optional	Master System US BIOS
+MASTERSYSTEM	bios_J.sms	24a519c53f67b00640d0048ef7089105	optional	Master System JP BIOS
+SNES	dsp1.data.rom	3d81b45fa0c2aa8b852dfb1ece7c0971	optional	DSP1 data (e.g. Pilotwings; HLE without it)
+SNES	dsp1.program.rom	ae209fbe789fbf11a48aea5ab1197321	optional	DSP1 program
+SNES	dsp1b.data.rom	1e3f568634a7d8284020dddc0ae905bc	optional	DSP1B data (e.g. Super Mario Kart)
+SNES	dsp1b.program.rom	d10f446888e097cbf500f3f663cf4f6d	optional	DSP1B program
+SNES	dsp2.data.rom	e9417e29223b139c3c4b635a2a3b8744	optional	DSP2 data (Dungeon Master)
+SNES	dsp2.program.rom	aa6e5922a3ed5ded54f24247c11143c5	optional	DSP2 program
+SNES	dsp3.data.rom	0a81210c0a940b997dd9843281008ee6	optional	DSP3 data (SD Gundam GX)
+SNES	dsp3.program.rom	d99ca4562818d49cee1f242705bba6f8	optional	DSP3 program
+SNES	dsp4.data.rom	ee4990879eb68e3cbca239c5bc20303d	optional	DSP4 data (Top Gear 3000)
+SNES	dsp4.program.rom	a151023b948b90ffc23a5b594bb6fef2	optional	DSP4 program
+SNES	cx4.data.rom	037ac4296b6b6a5c47c440188d3c72e3	optional	Cx4 data (Mega Man X2, X3)
+SNES	st010.data.rom	254d70762b6f59f99c27c395aba7d07d	optional	ST010 data
+SNES	st010.program.rom	1d70019179a59a566a0bb5d3f2845544	optional	ST010 program
+SNES	st011.data.rom	10bd3f4aa949737ab9836512c35bcc29	optional	ST011 data
+SNES	st011.program.rom	95222ebf1c0c2990bcf25db43743f032	optional	ST011 program
+SNES	st018.data.rom	49c898b60d0f15e90d0ba780dd12f366	optional	ST018 data
+SNES	st018.program.rom	dda40ccd57390c96e49d30a041f9a9e7	optional	ST018 program

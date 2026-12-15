@@ -83,6 +83,14 @@ scripts/build-mame2010.sh
 | NES | Mesen |
 | ATARI2600 | Stella |
 
+Check BIOS files and arcade sets (read-only):
+
+```sh
+scripts/check-bios.py
+```
+
+Console BIOS files go in `~/RetroArch-Library/system`; the expected names and MD5 checksums are in `config/bios.tsv` (from the libretro core info files and docs). PSX and SATURN need the BIOS of the game's region; the rest is optional. Arcade BIOS sets (for example `neogeo.zip`) go in `~/ROMs/ARCADE`, next to the games, because MAME 2010 loads them from the ROM folder. Every arcade zip is checked by CRC against MAME 2010's own list (`metadata/mame2010.xml` at the pinned core commit). Known incomplete sets are listed in `config/arcade-pending.tsv`.
+
 Check the installed setup (read-only):
 
 ```sh

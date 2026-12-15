@@ -41,8 +41,9 @@ downloads/
 *.a26
 *.rom
 
-# BIOS dumps
+# BIOS dumps (names in config/bios.tsv; most are covered by *.bin, *.rom, *.sms)
 *.bios
+*.ic1
 
 # Saves, save states and MAME runtime data
 *.srm

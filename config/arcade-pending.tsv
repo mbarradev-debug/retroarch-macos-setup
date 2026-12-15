@@ -1,0 +1,3 @@
+# Arcade sets known not to work yet, reported as PENDING instead of FAIL by scripts/check-bios.py.
+# set<TAB>reason
+sfiii2n	newer-MAME file layout (sfiii2-simm*); owner will provide a MAME 0.139 set (see #7, docs/audit.md)
