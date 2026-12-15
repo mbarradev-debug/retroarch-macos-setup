@@ -1,0 +1,4 @@
+# Arcade 3: CRT-Geom, classic scanlines and dot mask. Curvature and rounded corners off.
+#reference "../../../shaders_slang/crt/crt-geom.slangp"
+CURVATURE = "0.000000"
+cornersize = "0.001000"

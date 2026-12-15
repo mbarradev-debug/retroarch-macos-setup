@@ -1,0 +1,2 @@
+# TV 1: Guest Advanced NTSC, consumer TV over composite (colour bleed, dithering blends). Flat by default.
+#reference "../../../shaders_slang/crt/crt-guest-advanced-ntsc.slangp"

@@ -1,0 +1,5 @@
+# ARCADE: CRT-Royale, flat, slot mask. Chosen in #8 (option 5, sf2ce comparison).
+# Values pinned explicitly so a change of the shader's defaults does not change the look.
+#reference "../shaders_slang/crt/crt-royale.slangp"
+geom_mode_runtime = "0.000000"
+mask_type = "1.000000"

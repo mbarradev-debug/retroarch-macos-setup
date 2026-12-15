@@ -1,0 +1,3 @@
+# Guest Advanced, aperture grille (Trinitron mask 6). Default scanlines.
+#reference "../../../shaders_slang/crt/crt-guest-advanced.slangp"
+shadowMask = "6.000000"

@@ -1,0 +1,3 @@
+# CRT-Royale, shadow mask (mask_type 2, EDP shadow mask texture). Flat.
+#reference "../../../shaders_slang/crt/crt-royale.slangp"
+mask_type = "2.000000"

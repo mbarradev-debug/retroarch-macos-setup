@@ -1,0 +1,3 @@
+# CRT-Royale, aperture grille (mask_type 0). Flat.
+#reference "../../../shaders_slang/crt/crt-royale.slangp"
+mask_type = "0.000000"

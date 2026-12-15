@@ -1,0 +1,4 @@
+# Guest Advanced, soft scanlines (wider beam). Default mask.
+#reference "../../../shaders_slang/crt/crt-guest-advanced.slangp"
+beam_min = "0.900000"
+beam_max = "0.750000"

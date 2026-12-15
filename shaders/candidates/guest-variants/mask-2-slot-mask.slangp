@@ -1,0 +1,5 @@
+# Guest Advanced, slot mask (Trinitron mask 6 with slot mask on bright and dark pixels). Default scanlines.
+#reference "../../../shaders_slang/crt/crt-guest-advanced.slangp"
+shadowMask = "6.000000"
+slotmask = "0.600000"
+slotmask1 = "0.600000"

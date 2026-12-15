@@ -1,0 +1,4 @@
+# Arcade 2: CRT-Lottes, shadow-mask arcade monitor. Curvature off.
+#reference "../../../shaders_slang/crt/crt-lottes.slangp"
+warpX = "0.000000"
+warpY = "0.000000"

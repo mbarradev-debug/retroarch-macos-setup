@@ -1,0 +1,4 @@
+# Guest Advanced, medium scanlines (shader defaults beam_min 1.30, beam_max 1.00). Default mask.
+#reference "../../../shaders_slang/crt/crt-guest-advanced.slangp"
+beam_min = "1.300000"
+beam_max = "1.000000"

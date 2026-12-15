@@ -83,6 +83,20 @@ scripts/build-mame2010.sh
 | NES | Mesen |
 | ATARI2600 | Stella |
 
+Install the shader presets and apply one per system:
+
+```sh
+scripts/install-shaders.sh
+```
+
+The presets in `shaders/` only reference RetroArch's own slang shaders and set parameters; curvature is always off. `config/shaders.conf` maps each system to its preset, which the script writes as a RetroArch folder preset (`~/RetroArch-Library/config/<core name>/<SYSTEM>.slangp`), so it applies only to games in `~/ROMs/<SYSTEM>` run with that core.
+
+| System | Preset |
+|---|---|
+| ARCADE | `arcade.slangp`: CRT-Royale, flat, slot mask |
+
+TV consoles (#16) and GBA (#15) are still to be chosen; their candidates are in `shaders/candidates/`.
+
 Check BIOS files and arcade sets (read-only):
 
 ```sh

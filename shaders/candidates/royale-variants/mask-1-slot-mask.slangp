@@ -1,0 +1,3 @@
+# CRT-Royale, slot mask (mask_type 1, the shader's default). Flat.
+#reference "../../../shaders_slang/crt/crt-royale.slangp"
+mask_type = "1.000000"

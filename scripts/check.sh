@@ -62,5 +62,16 @@ fi
 other_arcade="$(ls "$CORES_DIR" 2>/dev/null | grep -E '^(fbneo|fbalpha|fb_alpha|hbmame|mame)[^/]*_libretro\.dylib$' | grep -v '^mame2010_libretro.dylib$' || true)"
 if [[ -z "$other_arcade" ]]; then ok "no arcade core other than mame2010"; else bad "other arcade cores installed: $other_arcade"; fi
 
+# Per-system shader presets (scripts/install-shaders.sh)
+while IFS=$'\t' read -r system core preset; do
+  f="$HOME/RetroArch-Library/config/$core/$system.slangp"
+  target="$(sed -n 's/^#reference "\(.*\)"$/\1/p' "$f" 2>/dev/null)"
+  if [[ -n "$target" && -f "$target" ]] && cmp -s "$target" "$REPO/shaders/$preset"; then
+    ok "$system shader: $preset"
+  else
+    bad "$system shader preset missing or outdated (run scripts/install-shaders.sh)"
+  fi
+done < <(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/shaders.conf" | tr -d '\r')
+
 [[ $fail == 0 ]] && echo "All checks passed." || echo "Some checks failed."
 exit $fail
