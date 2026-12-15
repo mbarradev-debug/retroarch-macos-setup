@@ -132,6 +132,17 @@ ARCADE uses the Street Fighter II (Super Nintendo) layout on the 8BitDo SN30 Pro
 
 Games with 4 buttons or fewer get their own layout: list them in `config/arcade-4button.txt` and run `scripts/install-remaps.sh`. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
 
+Build the playlists and download their thumbnails (run again after adding games to `~/ROMs`):
+
+```sh
+scripts/build-playlists.py
+scripts/download-thumbnails.py
+```
+
+There is one playlist per system with games, named after its libretro database (`config/playlists.tsv`). Each one sets its system's core from `config/systems.conf`, so RetroArch never asks which core to use. Arcade games are listed by MAME 2010's full name (`mvscu.zip` shows as "Marvel Vs. Capcom: Clash of Super Heroes (USA 980123)"); console games by file name. Sets listed in `config/arcade-pending.tsv` are left out until they work.
+
+Thumbnails come from the [libretro-thumbnails](https://github.com/libretro-thumbnails) repositories on GitHub, because thumbnails.libretro.com returns 404. Only the gameplay screenshot is used, one image beside the list. Repository screenshots keep the raw resolution (CPS games are 384x224), so each one is stretched, never cropped, to the shape of the original screen: 640x480 for 4:3 TV and arcade monitors, 480x640 for vertical arcade games, 720x480 for the GBA (sizes in `config/playlists.tsv`). The conversion uses `tools/thumbnail-scale` (whole-number nearest-neighbour enlargement, then one smooth reduction), built with `swiftc` on first use. Originals are kept in `~/RetroArch-Library/cache/thumbnails-src`. When there is no screenshot under the exact name, the one of the same game from another region is used.
+
 Compare shader options on one game (exact-frame GPU screenshots and a local HTML page), with the display in its 1:1 mode only while it runs:
 
 ```sh

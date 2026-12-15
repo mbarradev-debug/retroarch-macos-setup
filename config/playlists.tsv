@@ -1,0 +1,14 @@
+# Playlist for each system: column 1 is the folder under ~/ROMs (as in config/systems.conf), column 2 the
+# libretro database name, column 3 the size screenshots are converted to (the shape of the original screen:
+# 640x480 for 4:3 TV and arcade monitors, 720x480 for the 3:2 GBA screen; vertical arcade games use it turned,
+# 480x640). The name is used for the playlist file, its sidebar icon and the libretro-thumbnails repository
+# (spaces become underscores). TAB-separated.
+ARCADE	MAME	640x480
+ATARI2600	Atari - 2600	640x480
+GBA	Nintendo - Game Boy Advance	720x480
+GENESIS	Sega - Mega Drive - Genesis	640x480
+MASTERSYSTEM	Sega - Master System - Mark III	640x480
+NES	Nintendo - Nintendo Entertainment System	640x480
+PSX	Sony - PlayStation	640x480
+SATURN	Sega - Saturn	640x480
+SNES	Nintendo - Super Nintendo Entertainment System	640x480

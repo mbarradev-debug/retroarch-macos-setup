@@ -89,6 +89,11 @@ while IFS= read -r -d '' src; do
   fi
 done < <(find "$REPO/remaps" -mindepth 2 -maxdepth 2 -name '*.rmp' -print0)
 
+# Playlists and thumbnails (scripts/build-playlists.py, scripts/download-thumbnails.py)
+check "playlists match ~/ROMs (scripts/build-playlists.py)" "$REPO/scripts/build-playlists.py" --check >/dev/null
+missing=$("$REPO/scripts/download-thumbnails.py" --report 2>/dev/null | sed -n 's/^missing images: //p')
+if [[ "$missing" == "0" ]]; then ok "thumbnails: none missing or unconverted"; else bad "thumbnails: ${missing:-?} missing or unconverted (run scripts/download-thumbnails.py)"; fi
+
 # Arcade launcher (scripts/install-launcher.sh)
 LAUNCHER="/Applications/RetroArch Arcade.app"
 if [[ -x "$LAUNCHER/Contents/MacOS/RetroArch Arcade" ]] && codesign --verify "$LAUNCHER" 2>/dev/null; then
