@@ -100,3 +100,16 @@ if cmp -s "$tmp" "$RA_CFG"; then
 else
   mv "$tmp" "$RA_CFG"; say "retroarch.cfg: updated ($RA_CFG)"
 fi
+
+# Per-folder overrides (config/overrides/<core name>/<SYSTEM>.cfg), applied by RetroArch only to games
+# in ~/ROMs/<SYSTEM> run with that core.
+OVERRIDES_SRC="$REPO/config/overrides"
+OVERRIDES_DEST="$HOME/RetroArch-Library/config"
+if [[ -d "$OVERRIDES_SRC" ]]; then
+  while IFS= read -r -d '' src; do
+    rel="${src#"$OVERRIDES_SRC"/}"
+    mkdir -p "$OVERRIDES_DEST/$(dirname "$rel")"
+    if cmp -s "$src" "$OVERRIDES_DEST/$rel"; then say "override $rel: already up to date"
+    else cp "$src" "$OVERRIDES_DEST/$rel"; say "override $rel: installed"; fi
+  done < <(find "$OVERRIDES_SRC" -name '*.cfg' -print0)
+fi

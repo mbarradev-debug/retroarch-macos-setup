@@ -73,5 +73,19 @@ while IFS=$'\t' read -r system core preset; do
   fi
 done < <(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/shaders.conf" | tr -d '\r')
 
+# Per-folder overrides (scripts/configure.sh)
+while IFS= read -r -d '' src; do
+  rel="${src#"$REPO/config/overrides/"}"
+  if cmp -s "$src" "$HOME/RetroArch-Library/config/$rel"; then ok "override $rel"; else bad "override $rel missing or outdated (run scripts/configure.sh)"; fi
+done < <(find "$REPO/config/overrides" -name '*.cfg' -print0 2>/dev/null)
+
+# Arcade launcher (scripts/install-launcher.sh)
+LAUNCHER="/Applications/RetroArch Arcade.app"
+if [[ -x "$LAUNCHER/Contents/MacOS/RetroArch Arcade" ]] && codesign --verify "$LAUNCHER" 2>/dev/null; then
+  ok "RetroArch Arcade.app installed"
+else
+  bad "RetroArch Arcade.app missing or not signed (run scripts/install-launcher.sh)"
+fi
+
 [[ $fail == 0 ]] && echo "All checks passed." || echo "Some checks failed."
 exit $fail
