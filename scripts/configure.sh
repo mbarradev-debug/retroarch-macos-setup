@@ -27,7 +27,7 @@ esac
 say() { printf '%s\n' "$*"; }
 die() { printf 'error: %s\n' "$*" >&2; exit 1; }
 
-systems() { grep -v -E '^[[:space:]]*(#|$)' "$SYSTEMS_FILE" | tr -d ' \t\r' | grep -v '^$'; }
+systems() { grep -v -E '^[[:space:]]*(#|$)' "$SYSTEMS_FILE" | tr -d '\r' | awk 'NF { print $1 }'; }
 is_system() { systems | grep -qx -- "$1"; }
 
 # --- library ---------------------------------------------------------------------------

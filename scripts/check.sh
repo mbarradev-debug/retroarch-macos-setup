@@ -32,12 +32,34 @@ while IFS= read -r line; do
 done < "$REPO/config/retroarch.base.cfg"
 
 echo "ROM folders"
-systems="$(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/systems.conf" | tr -d ' \t\r')"
+systems="$(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/systems.conf" | tr -d '\r' | awk 'NF { print $1 }')"
 while IFS= read -r s; do check "$s" test -d "$ROMS/$s"; done <<< "$systems"
 for path in "$ROMS"/*/; do
   name="$(basename "$path")"
   grep -qx -- "$name" <<< "$systems" || bad "unexpected folder $name"
 done
+
+echo "Cores"
+CORES_DIR="$SUPPORT/cores"
+RECORD="$CORES_DIR/installed-cores.tsv"
+while read -r system core; do
+  f="$CORES_DIR/${core}_libretro.dylib"
+  if [[ -f "$f" && "$(lipo -archs "$f" 2>/dev/null)" == *arm64* ]]; then ok "$system: $core (arm64)"; else bad "$system: $core missing or not arm64"; fi
+done < <(grep -v -E '^[[:space:]]*(#|$)' "$REPO/config/systems.conf" | tr -d '\r' | awk 'NF { print $1, $2 }')
+mame_rec="$(awk -F'\t' '$1 == "mame2010"' "$RECORD" 2>/dev/null)"
+if [[ "$(cut -f5 <<< "$mame_rec")" == "local" && "$(cut -f6 <<< "$mame_rec")" == *0002-cps-tilemap-null-destination.patch* ]]; then
+  ok "mame2010 is the local build with the CPS fix"
+else
+  bad "mame2010 is not the patched local build (run scripts/build-mame2010.sh)"
+fi
+if [[ -f "$CORES_DIR/mame2010_libretro.dylib" ]] && \
+   [[ "$(shasum -a 256 "$CORES_DIR/mame2010_libretro.dylib" | awk '{ print $1 }')" == "$(cut -f4 <<< "$mame_rec")" ]]; then
+  ok "mame2010 matches its recorded SHA-256"
+else
+  bad "mame2010 does not match its recorded SHA-256"
+fi
+other_arcade="$(ls "$CORES_DIR" 2>/dev/null | grep -E '^(fbneo|fbalpha|fb_alpha|hbmame|mame)[^/]*_libretro\.dylib$' | grep -v '^mame2010_libretro.dylib$' || true)"
+if [[ -z "$other_arcade" ]]; then ok "no arcade core other than mame2010"; else bad "other arcade cores installed: $other_arcade"; fi
 
 [[ $fail == 0 ]] && echo "All checks passed." || echo "Some checks failed."
 exit $fail

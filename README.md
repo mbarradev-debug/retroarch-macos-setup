@@ -60,6 +60,29 @@ scripts/configure.sh --prune-empty-rom-folders  # also remove empty folders in ~
 
 The systems are listed in `config/systems.conf`, one per line; add a line and run `configure.sh` again to add a system. RetroArch settings come from `config/retroarch.base.cfg`; only those keys are changed.
 
+Install the cores (one per system, column 2 of `config/systems.conf`, from the libretro buildbot for macOS arm64; installed cores are kept unless `--update`):
+
+```sh
+scripts/install-cores.sh
+```
+
+Build the ARCADE core. The buildbot's MAME 2010 crashes in every CPS1/CPS2 game, so it is built from upstream commit `5e05495` with `patches/mame2010/0002-cps-tilemap-null-destination.patch` (needs the Xcode Command Line Tools; `install-cores.sh` never replaces it):
+
+```sh
+scripts/build-mame2010.sh
+```
+
+| System | Core |
+|---|---|
+| ARCADE | MAME 2010 (0.139), local build with the CPS fix |
+| SNES | bsnes |
+| GBA | mGBA |
+| GENESIS, MASTERSYSTEM | Genesis Plus GX |
+| SATURN | Beetle Saturn |
+| PSX | Beetle PSX HW |
+| NES | Mesen |
+| ATARI2600 | Stella |
+
 Check the installed setup (read-only):
 
 ```sh
