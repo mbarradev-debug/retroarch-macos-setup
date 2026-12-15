@@ -107,7 +107,7 @@ scripts/dock-launcher.sh apply    # backs up the Dock settings to ~/RetroArch-Li
 
 The launcher switches the built-in display to its 1:1 mode (1280 × 832, 2560 × 1664 pixels) and opens RetroArch. The mode is held with `kCGConfigureForAppOnly` by the launcher's own process, which ends when RetroArch ends, so macOS restores the user's mode on a normal quit, Cmd+Q, a crash, a force quit, if the launcher itself is killed, and on logout; it is never saved, so a reboot starts in the user's mode. If RetroArch is already running, the launcher only brings it to the front. Log: `~/RetroArch-Library/logs/arcade-launcher.log`. Opening RetroArch.app directly keeps the normal display mode.
 
-ARCADE games use integer scaling on the vertical axis only (`config/overrides/MAME 2010/ARCADE.cfg`, installed by `configure.sh`): in the 1:1 mode CPS1/2/3 games (224 lines) are shown at 7× = 1568 lines, 2093 px wide (core 4:3 aspect).
+ARCADE games use integer scaling on the vertical axis only (`config/overrides/MAME 2010/ARCADE.cfg`, installed by `configure.sh`): in the 1:1 mode CPS1/2/3 games (224 lines) are shown at 7× = 1568 lines, 2093 px wide (core 4:3 aspect). The same file sets the arcade latency settings measured in #10: frame delay 8 ms and a 48 ms audio buffer. `scripts/measure-frames.sh` measures frame pacing through the launcher.
 
 Compare shader options on one game (exact-frame GPU screenshots and a local HTML page), with the display in its 1:1 mode only while it runs:
 
