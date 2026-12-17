@@ -115,6 +115,15 @@ check "playlists match ~/ROMs (scripts/build-playlists.py)" "$REPO/scripts/build
 missing=$("$REPO/scripts/download-thumbnails.py" --report 2>/dev/null | sed -n 's/^missing images: //p')
 if [[ "$missing" == "0" ]]; then ok "thumbnails: none missing or unconverted"; else bad "thumbnails: ${missing:-?} missing or unconverted (run scripts/download-thumbnails.py)"; fi
 
+# BIOS and arcade sets (scripts/check-bios.py)
+echo "BIOS and arcade sets"
+if bios_out="$("$REPO/scripts/check-bios.py" 2>&1)"; then
+  ok "BIOS and arcade sets (scripts/check-bios.py)"
+else
+  bad "BIOS and arcade sets (run scripts/check-bios.py)"
+  printf '%s\n' "$bios_out" | grep -E '^[[:space:]]*(FAIL|PENDING)' | sed 's/^/    /' || true
+fi
+
 # Arcade launcher (scripts/install-launcher.sh)
 LAUNCHER="/Applications/RetroArch Arcade.app"
 if [[ -x "$LAUNCHER/Contents/MacOS/RetroArch Arcade" ]] && codesign --verify "$LAUNCHER" 2>/dev/null; then

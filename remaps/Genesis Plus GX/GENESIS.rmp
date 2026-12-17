@@ -1,0 +1,22 @@
+# GENESIS layout: 6-button Mega Drive controller on the 8BitDo M30 connected over USB-C
+# (or Bluetooth X-Input, 045E:028E / 045E:02E0). Installed by scripts/install-remaps.sh as a
+# content-directory remap (~/RetroArch-Library/config/remaps/Genesis Plus GX/GENESIS.rmp).
+#
+# Genesis Plus GX maps RetroPad Y->X, X->Y, L->Z, B->A, A->B, R->C, Select->Mode, Start->Start.
+# Measured on macOS (mfi driver, MFi_Controller.cfg):
+#   M30 X -> Button X -> RetroPad Y (1)      -> Genesis X (10, RetroPad L)
+#   M30 Y -> Button Y -> RetroPad X (9)      -> Genesis Y (9,  RetroPad X)
+#   M30 Z -> Right Shoulder -> RetroPad R (11) -> Genesis Z (11, RetroPad R)
+#   M30 A -> Button A -> RetroPad B (0)      -> Genesis A (1,  RetroPad Y)
+#   M30 B -> Button B -> RetroPad A (8)      -> Genesis B (0,  RetroPad B)
+#   M30 C -> Right Trigger -> RetroPad R2 (13) -> Genesis C (8, RetroPad A)
+#   M30 L (RetroPad L, 10) and R (RetroPad L2, 12) are unmapped (-1).
+input_player1_btn_y = "10"
+input_player1_btn_x = "9"
+input_player1_btn_r = "11"
+input_player1_btn_b = "1"
+input_player1_btn_a = "0"
+input_player1_btn_r2 = "8"
+input_player1_btn_l = "-1"
+input_player1_btn_l2 = "-1"
+input_player1_analog_dpad_mode = "1"
