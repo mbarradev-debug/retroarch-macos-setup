@@ -131,7 +131,7 @@ ARCADE uses the 8BitDo M30 (connected via USB-C or Bluetooth X-Input) with the 6
 | `+` + `-` | RetroArch menu | RetroArch menu |
 | Heart (Home), twice | Quit RetroArch (saves nvram and high scores; Cmd+Q does not) | Same |
 
-Other games with 4 buttons or fewer can use `layouts/4-button.rmp` via `config/arcade-4button.txt` when `scripts/install-remaps.sh` runs. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
+Other games with 4 buttons or fewer can use `layouts/4-button.rmp` via `config/arcade-4button.txt` when `scripts/install-remaps.sh` runs. `GENESIS` (`remaps/Genesis Plus GX/GENESIS.rmp`) and `MASTERSYSTEM` (`remaps/Genesis Plus GX/MASTERSYSTEM.rmp`) are also pre-mapped for the 8BitDo M30. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
 
 Build the playlists and download their thumbnails (run again after adding games to `~/ROMs`):
 
@@ -173,6 +173,23 @@ scripts/uninstall-previous.sh backup   # copy saves, BIOS and configs to ~/Retro
 scripts/uninstall-previous.sh list     # show what would be removed
 scripts/uninstall-previous.sh remove   # remove the previous setup (needs a verified backup)
 ```
+
+## Updating
+
+Every setup script is idempotent and can be re-run after pulling repository changes or adding ROMs:
+
+- **After adding ROMs to `~/ROMs`:** run `scripts/check-bios.py`, `scripts/build-playlists.py` and `scripts/download-thumbnails.py`.
+- **After changing config, shaders or remaps:** quit RetroArch, then run `scripts/configure.sh`, `scripts/install-shaders.sh` and `scripts/install-remaps.sh`.
+- **Update libretro cores from the buildbot:** run `scripts/install-cores.sh --update` (the patched local `mame2010` build is never overwritten).
+- **Verify everything:** run `scripts/check.sh`.
+
+## Troubleshooting
+
+- **`configure.sh` says RetroArch is running:** quit RetroArch first (with `Heart` twice, or `Cmd+Q`), because RetroArch rewrites `retroarch.cfg` on exit.
+- **MAME high scores or NVRAM are not saved on exit:** quit from the RetroArch menu or by pressing `Heart` (`Home`) twice instead of `Cmd+Q`, which skips unloading MAME.
+- **An arcade game fails to boot or `check-bios.py` reports a CRC mismatch:** MAME 2010 requires MAME **0.139** non-merged sets (`neogeo.zip` must sit alongside Neo Geo zips in `~/ROMs/ARCADE`). Sets listed in `config/arcade-pending.tsv` are excluded from playlists until replaced.
+- **Controller buttons are wrong on the 8BitDo M30:** the remaps target the M30 connected over USB-C or Bluetooth X-Input (`X + Start`), where macOS `mfi` reports `Z` as `Right Shoulder` and `C` as `Right Trigger`. Also run `scripts/clear-mame-button-remaps.py` to make sure MAME's internal `cfg/` has no conflicting per-game button overrides.
+- **Display stays at 1280 × 832 after using `RetroArch Arcade.app`:** the launcher holds the 1:1 mode with `kCGConfigureForAppOnly`, so macOS restores the previous mode as soon as RetroArch and the launcher exit. Inspect `~/RetroArch-Library/logs/arcade-launcher.log` if anything looks off.
 
 ## What this repository never contains
 
