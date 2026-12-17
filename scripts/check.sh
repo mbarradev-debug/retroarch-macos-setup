@@ -88,6 +88,27 @@ while IFS= read -r -d '' src; do
     bad "remap $rel missing or outdated (run scripts/install-remaps.sh)"
   fi
 done < <(find "$REPO/remaps" -mindepth 2 -maxdepth 2 -name '*.rmp' -print0)
+for pair in "arcade-4button.txt:4-button.rmp" "arcade-neogeo.txt:neogeo.rmp"; do
+  list_name="${pair%%:*}"; layout_name="${pair##*:}"
+  if python3 - "$REPO/config/$list_name" "$REPO/remaps/MAME 2010/layouts/$layout_name" "$HOME/RetroArch-Library/config/remaps/MAME 2010" <<'PY'
+import os, sys
+list_path, layout_path, dest_dir = sys.argv[1:4]
+games = [l.strip() for l in open(list_path, encoding="utf-8") if l.strip() and not l.lstrip().startswith("#")]
+expected = open(layout_path, encoding="utf-8").read()
+for g in games:
+    p = os.path.join(dest_dir, f"{g}.rmp")
+    if not os.path.isfile(p):
+        sys.exit(1)
+    lines = open(p, encoding="utf-8").readlines()
+    if "".join(lines[1:]) != expected:
+        sys.exit(1)
+PY
+  then
+    ok "remaps from config/$list_name ($layout_name)"
+  else
+    bad "remaps from config/$list_name ($layout_name) missing or outdated (run scripts/install-remaps.sh)"
+  fi
+done
 
 # Playlists and thumbnails (scripts/build-playlists.py, scripts/download-thumbnails.py)
 check "playlists match ~/ROMs (scripts/build-playlists.py)" "$REPO/scripts/build-playlists.py" --check >/dev/null

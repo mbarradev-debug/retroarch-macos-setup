@@ -115,22 +115,23 @@ Install the controller remaps:
 scripts/install-remaps.sh
 ```
 
-ARCADE uses the Street Fighter II (Super Nintendo) layout on the 8BitDo SN30 Pro in Switch mode, by physical position (`remaps/MAME 2010/ARCADE.rmp`, a content-directory remap). macOS reads this pad by label, so the remap accounts for that.
+ARCADE uses the 8BitDo M30 (connected via USB-C or Bluetooth X-Input) with the 6-button Capcom layout by default (`remaps/MAME 2010/ARCADE.rmp`, a content-directory remap) and the 2×2 KOF/Capcom layout for all Neo Geo sets (`remaps/MAME 2010/layouts/neogeo.rmp`, applied per game from `config/arcade-neogeo.txt`).
 
-| SN30 Pro | 6-button games (Street Fighter) | 4-button games |
+| 8BitDo M30 | Capcom 6-button (CPS1 / CPS2 / CPS3) | Neo Geo (e.g. KOF 2000) |
 |---|---|---|
-| Y (left) | Light punch (button 1) | Button 1 |
-| X (top) | Medium punch (button 2) | Button 4 |
-| R | Heavy punch (button 3) | |
-| B (bottom) | Light kick (button 4) | Button 2 |
-| A (right) | Medium kick (button 5) | Button 3 |
-| L | Heavy kick (button 6) | |
-| D-pad, left stick | Move | Move |
-| Select / Start | Coin / Start | Coin / Start |
-| Start + Select | RetroArch menu | RetroArch menu |
-| Home, twice | Quit RetroArch (saves nvram and high scores; Cmd+Q does not) | Same |
+| X (top-left) | Light punch (button 1) | A — Light punch (button 1) |
+| Y (top-middle) | Medium punch (button 2) | C — Heavy punch (button 3) |
+| Z (top-right) | Heavy punch (button 3) | Unmapped |
+| A (bottom-left) | Light kick (button 4) | B — Light kick (button 2) |
+| B (bottom-middle) | Medium kick (button 5) | D — Heavy kick (button 4) |
+| C (bottom-right) | Heavy kick (button 6) | Unmapped |
+| L / R shoulders | Unmapped | Unmapped |
+| D-pad | Move | Move |
+| `-` / `+` | Coin / Start | Coin / Start |
+| `+` + `-` | RetroArch menu | RetroArch menu |
+| Heart (Home), twice | Quit RetroArch (saves nvram and high scores; Cmd+Q does not) | Same |
 
-Games with 4 buttons or fewer get their own layout: list them in `config/arcade-4button.txt` and run `scripts/install-remaps.sh`. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
+Other games with 4 buttons or fewer can use `layouts/4-button.rmp` via `config/arcade-4button.txt` when `scripts/install-remaps.sh` runs. The only mapping is RetroArch's: `scripts/clear-mame-button-remaps.py` removes button remaps stored in MAME's own per-game configs (it backs them up first).
 
 Build the playlists and download their thumbnails (run again after adding games to `~/ROMs`):
 

@@ -1,0 +1,20 @@
+# Neo Geo 4-button layout (KOF / 2x2 Capcom style) on the 8BitDo M30 connected over USB-C
+# (or Bluetooth X-Input, 045E:028E / 045E:02E0). Applied per game by scripts/install-remaps.sh
+# to the sets listed in config/arcade-neogeo.txt.
+#
+# Measured on macOS (mfi driver, MFi_Controller.cfg):
+#   M30 X -> Button X -> RetroPad Y (1) -> Neo Geo A / Light Punch (MAME button 1, 8)
+#   M30 Y -> Button Y -> RetroPad X (9) -> Neo Geo C / Heavy Punch (MAME button 3, 9)
+#   M30 A -> Button A -> RetroPad B (0) -> Neo Geo B / Light Kick  (MAME button 2, 0)
+#   M30 B -> Button B -> RetroPad A (8) -> Neo Geo D / Heavy Kick  (MAME button 4, 1)
+#   M30 Z, C, L, R are unmapped (-1).
+input_player1_btn_y = "8"
+input_player1_btn_x = "9"
+input_player1_btn_b = "0"
+input_player1_btn_a = "1"
+input_player1_btn_r = "-1"
+input_player1_btn_r2 = "-1"
+input_player1_btn_l = "-1"
+input_player1_btn_l2 = "-1"
+# Left stick works as the d-pad.
+input_player1_analog_dpad_mode = "1"
